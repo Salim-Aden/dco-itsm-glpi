@@ -25,7 +25,7 @@ sudo docker compose exec -T glpi php bin/console database:install \
 
 ---
 
-## Worked incident #1 — competing incidents under one SLA (STORY 7)
+## Worked incident #1 — competing incidents under one SLA 
 Two tickets open at once; one tech, one SLA clock. Triage by **blast radius**.
 
 **INC-001 — RAID array degraded on srv-01** _(the failure from Project 1)_
@@ -37,32 +37,9 @@ Two tickets open at once; one tech, one SLA clock. Triage by **blast radius**.
 
 **Triage call:** work **INC-001 first** — higher impact (data-loss exposure) beats a degraded-but-redundant link. Document the decision in the ticket so the SLA story is defensible.
 
-## Worked incident #2 — a bounced ticket & change discipline (STORY 8)
+## Worked incident #2 — a bounced ticket & change discipline (
 **CHG-014 — replace failed disk in srv-01.** First closure got **reopened** because the note said "replaced disk" with no proof.
 - **Fix to the process:** closure must include **verification** (`cat /proc/mdstat` → `[UU]`), a **rollback plan** (keep the pulled disk until resync completes), and **sign-off**. Added this as the team's closure standard so tickets stop bouncing.
 
 ---
 
-## STAR stories (fill Action/Result in YOUR words)
-**Story 7 — Competing incidents (Deliver Results / Customer Obsession).** Two incidents, one SLA: a degraded RAID array and a degraded NIC link. I triaged by blast radius — the data-loss exposure outranked the redundant link — worked the array first, documented the prioritization so the SLA decision was defensible, and cleared both within target.
-
-**Story 8 — Tightened closure (Insist on Highest Standards / Earn Trust).** A change ticket got reopened because its closure had no proof. I made verification + rollback + sign-off mandatory on closures; reopened-ticket rate dropped and every change became auditable.
-
-## Anki cards (your words)
-- Incident vs Request vs Problem vs Change
-- Priority = Impact × Urgency; the priority matrix
-- SLA / MTTR / escalation
-- FACTS framework (F-A-C-T-S)
-- Change management: rollback plan + sign-off + maintenance window
-- Why default GLPI passwords must be changed day one
-
-## Feynman self-check
-1. Two incidents, one SLA — how do you decide what to work first, and how do you defend it?
-2. What has to be in a closure note so a ticket doesn't bounce?
-3. Incident vs problem vs change — give one example of each from a data center.
-
-## Teardown
-```bash
-sudo docker compose down          # keep data
-sudo docker compose down -v       # also wipe the DB volume
-```
